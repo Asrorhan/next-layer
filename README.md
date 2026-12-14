@@ -2,7 +2,7 @@
 
 Agency website built to present web development, booking system, and restaurant SaaS solutions for small and medium businesses in Latvia.
 
-Live demo: [next-layeer.netlify.app](https://next-layeer.netlify.app)
+Live demo: [next-layeer.netlify.app](https://vlada-studio.netlify.app)
 
 ## Tech Stack
 

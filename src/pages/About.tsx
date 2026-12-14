@@ -41,11 +41,11 @@ export default function About() {
 
           <div className="lg:col-span-5">
             <div className="rounded-3xl bg-black border border-[#E2B86B]/30 p-6 sm:p-8 text-white shadow-xl space-y-6">
-              <img
-                src="/vlada-coffee.jpg"
-                alt="VLADA Digital Studio"
-                className="w-full h-64 object-cover object-top rounded-2xl"
-              />
+             <img
+  src="/vlada-coffee.jpg"
+  alt="VLADA Digital Studio"
+  className="w-full h-auto rounded-2xl"
+/>
               <h2 className="text-2xl font-bold leading-snug">
                 {t('about.cardTitle')}
               </h2>
