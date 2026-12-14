@@ -1,6 +1,6 @@
-import { Link } from 'react-router-dom';
-import { Mail, MapPin } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
+import { Link } from "react-router-dom";
+import { Mail, MapPin } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export default function Footer() {
   const { t } = useTranslation();
@@ -20,34 +20,46 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-sm text-zinc-400 max-w-xs leading-relaxed">
-              {t('footer.tagline')}
+              {t("footer.tagline")}
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
             <h3 className="text-sm font-semibold text-[#E2B86B] uppercase tracking-wider mb-4">
-              {t('footer.company')}
+              {t("footer.company")}
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link to="/services" className="hover:text-[#E2B86B] transition-colors">
-                  {t('nav.services')}
+                <Link
+                  to="/services"
+                  className="hover:text-[#E2B86B] transition-colors"
+                >
+                  {t("nav.services")}
                 </Link>
               </li>
               <li>
-                <Link to="/portfolio" className="hover:text-[#E2B86B] transition-colors">
-                  {t('nav.portfolio')}
+                <Link
+                  to="/portfolio"
+                  className="hover:text-[#E2B86B] transition-colors"
+                >
+                  {t("nav.portfolio")}
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="hover:text-[#E2B86B] transition-colors">
-                  {t('nav.about')}
+                <Link
+                  to="/about"
+                  className="hover:text-[#E2B86B] transition-colors"
+                >
+                  {t("nav.about")}
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="hover:text-[#E2B86B] transition-colors">
-                  {t('nav.contact')}
+                <Link
+                  to="/contact"
+                  className="hover:text-[#E2B86B] transition-colors"
+                >
+                  {t("nav.contact")}
                 </Link>
               </li>
             </ul>
@@ -56,13 +68,16 @@ export default function Footer() {
           {/* Contact Info */}
           <div>
             <h3 className="text-sm font-semibold text-[#E2B86B] uppercase tracking-wider mb-4">
-              {t('footer.touch')}
+              {t("footer.touch")}
             </h3>
             <ul className="space-y-3 text-sm">
               <li className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-[#E2B86B]" />
-                <a href="mailto:hello@vlada.lv" className="hover:text-[#E2B86B] transition-colors">
-                  hello@vlada.lv
+                <a
+                  href="mailto:vlada.studio.lv@gmail.com"
+                  className="hover:text-[#E2B86B] transition-colors"
+                >
+                  vlada.studio.lv@gmail.com
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
@@ -74,8 +89,10 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-zinc-800/80 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-          <p>© {new Date().getFullYear()} VLADA. {t('footer.rights')}</p>
-          <p>{t('footer.studio')}</p>
+          <p>
+            © {new Date().getFullYear()} VLADA. {t("footer.rights")}
+          </p>
+          <p>{t("footer.studio")}</p>
         </div>
       </div>
     </footer>

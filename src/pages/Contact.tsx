@@ -1,27 +1,27 @@
-import { useState, type FormEvent } from 'react';
-import { Mail, MapPin, Clock, Send, CheckCircle2, Loader2 } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
-import { supabase } from '../lib/supabase';
+import { useState, type FormEvent } from "react";
+import { Mail, MapPin, Clock, Send, CheckCircle2, Loader2 } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { supabase } from "../lib/supabase";
 
 export default function Contact() {
   const { t } = useTranslation();
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    projectType: '',
-    details: '',
+    name: "",
+    email: "",
+    projectType: "",
+    details: "",
   });
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    setError('');
+    setError("");
 
     try {
-      const { error: dbError } = await supabase.from('inquiries').insert([
+      const { error: dbError } = await supabase.from("inquiries").insert([
         {
           name: formData.name,
           email: formData.email,
@@ -30,18 +30,18 @@ export default function Contact() {
         },
       ]);
 
-      if (dbError) console.error('Supabase error:', dbError);
+      if (dbError) console.error("Supabase error:", dbError);
 
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
+          "Content-Type": "application/json",
+          Accept: "application/json",
         },
         body: JSON.stringify({
           access_key: import.meta.env.VITE_WEB3FORMS_KEY,
           subject: `VLADA Inquiry (${formData.projectType}) — ${formData.name}`,
-          from_name: 'VLADA Website',
+          from_name: "VLADA Website",
           name: formData.name,
           email: formData.email,
           message: `Project Type: ${formData.projectType}\n\n${formData.details}`,
@@ -50,12 +50,14 @@ export default function Contact() {
 
       const data = await res.json();
       if (!data.success) {
-        throw new Error(data.message || 'Failed to send message');
+        throw new Error(data.message || "Failed to send message");
       }
 
       setSubmitted(true);
     } catch {
-      setError('Something went wrong. Please try again or contact via WhatsApp.');
+      setError(
+        "Something went wrong. Please try again or contact via WhatsApp.",
+      );
     } finally {
       setLoading(false);
     }
@@ -69,13 +71,13 @@ export default function Contact() {
           <div className="lg:col-span-5 space-y-8">
             <div>
               <span className="text-xs font-bold uppercase tracking-widest text-[#E2B86B]">
-                {t('contact.tag')}
+                {t("contact.tag")}
               </span>
               <h1 className="mt-2 text-4xl font-extrabold text-white tracking-tight">
-                {t('contact.title')}
+                {t("contact.title")}
               </h1>
               <p className="mt-4 text-base text-zinc-400 leading-relaxed">
-                {t('contact.subtitle')}
+                {t("contact.subtitle")}
               </p>
             </div>
 
@@ -85,12 +87,14 @@ export default function Contact() {
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-white">{t('contact.emailLabel')}</h3>
+                  <h3 className="text-sm font-bold text-white">
+                    {t("contact.emailLabel")}
+                  </h3>
                   <a
-                    href="mailto:hello@vlada.lv"
+                    href="mailto:vlada.studio.lv@gmail.com"
                     className="text-sm text-zinc-400 hover:text-[#E2B86B] transition-colors"
                   >
-                    hello@vlada.lv
+                    vlada.studio.lv@gmail.com
                   </a>
                 </div>
               </div>
@@ -100,7 +104,9 @@ export default function Contact() {
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-white">{t('contact.locLabel')}</h3>
+                  <h3 className="text-sm font-bold text-white">
+                    {t("contact.locLabel")}
+                  </h3>
                   <p className="text-sm text-zinc-400">Riga, Latvia</p>
                 </div>
               </div>
@@ -110,9 +116,11 @@ export default function Contact() {
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-white">{t('contact.respLabel')}</h3>
+                  <h3 className="text-sm font-bold text-white">
+                    {t("contact.respLabel")}
+                  </h3>
                   <p className="text-sm text-zinc-400">
-                    {t('contact.respVal')}
+                    {t("contact.respVal")}
                   </p>
                 </div>
               </div>
@@ -128,32 +136,38 @@ export default function Contact() {
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
                   <h2 className="text-2xl font-bold text-white">
-                    {t('contact.successTitle')}
+                    {t("contact.successTitle")}
                   </h2>
                   <p className="text-sm text-zinc-400 max-w-md mx-auto">
-                    {t('contact.successDesc')}
+                    {t("contact.successDesc")}
                   </p>
                   <button
                     type="button"
                     onClick={() => {
                       setSubmitted(false);
-                      setFormData({ name: '', email: '', projectType: '', details: '' });
+                      setFormData({
+                        name: "",
+                        email: "",
+                        projectType: "",
+                        details: "",
+                      });
                     }}
                     className="mt-4 text-sm font-semibold text-[#E2B86B] hover:underline"
                   >
-                    {t('contact.sendAnother')}
+                    {t("contact.sendAnother")}
                   </button>
                 </div>
               ) : (
                 <>
                   <h2 className="text-2xl font-bold text-white mb-6">
-                    {t('contact.formTitle')}
+                    {t("contact.formTitle")}
                   </h2>
 
                   <form onSubmit={handleSubmit} className="space-y-5">
                     <div>
                       <label className="block text-sm font-medium text-zinc-300 mb-1.5">
-                        {t('contact.nameLabel')} <span className="text-[#E2B86B]">*</span>
+                        {t("contact.nameLabel")}{" "}
+                        <span className="text-[#E2B86B]">*</span>
                       </label>
                       <input
                         type="text"
@@ -169,7 +183,8 @@ export default function Contact() {
 
                     <div>
                       <label className="block text-sm font-medium text-zinc-300 mb-1.5">
-                        {t('contact.emailInputLabel')} <span className="text-[#E2B86B]">*</span>
+                        {t("contact.emailInputLabel")}{" "}
+                        <span className="text-[#E2B86B]">*</span>
                       </label>
                       <input
                         type="email"
@@ -185,35 +200,50 @@ export default function Contact() {
 
                     <div>
                       <label className="block text-sm font-medium text-zinc-300 mb-1.5">
-                        {t('contact.typeLabel')} <span className="text-[#E2B86B]">*</span>
+                        {t("contact.typeLabel")}{" "}
+                        <span className="text-[#E2B86B]">*</span>
                       </label>
                       <select
                         required
                         value={formData.projectType}
                         onChange={(e) =>
-                          setFormData({ ...formData, projectType: e.target.value })
+                          setFormData({
+                            ...formData,
+                            projectType: e.target.value,
+                          })
                         }
                         className="w-full rounded-xl bg-zinc-900 border border-zinc-800 px-4 py-3 text-sm text-white focus:border-[#E2B86B] focus:outline-none"
                       >
                         <option value="" disabled>
-                          {t('contact.typePlaceholder')}
+                          {t("contact.typePlaceholder")}
                         </option>
-                        <option value="restaurant-saas">{t('services.items.custom.title')} (Restaurant SaaS)</option>
-                        <option value="business-website">{t('services.items.web.title')}</option>
-                        <option value="ecommerce">{t('services.items.ecom.title')}</option>
-                        <option value="booking-system">{t('services.items.booking.title')}</option>
-                        <option value="redesign">{t('services.items.redesign.title')}</option>
+                        <option value="restaurant-saas">
+                          {t("services.items.custom.title")} (Restaurant SaaS)
+                        </option>
+                        <option value="business-website">
+                          {t("services.items.web.title")}
+                        </option>
+                        <option value="ecommerce">
+                          {t("services.items.ecom.title")}
+                        </option>
+                        <option value="booking-system">
+                          {t("services.items.booking.title")}
+                        </option>
+                        <option value="redesign">
+                          {t("services.items.redesign.title")}
+                        </option>
                       </select>
                     </div>
 
                     <div>
                       <label className="block text-sm font-medium text-zinc-300 mb-1.5">
-                        {t('contact.detailsLabel')} <span className="text-[#E2B86B]">*</span>
+                        {t("contact.detailsLabel")}{" "}
+                        <span className="text-[#E2B86B]">*</span>
                       </label>
                       <textarea
                         rows={4}
                         required
-                        placeholder={t('contact.detailsPlaceholder')}
+                        placeholder={t("contact.detailsPlaceholder")}
                         value={formData.details}
                         onChange={(e) =>
                           setFormData({ ...formData, details: e.target.value })
@@ -222,9 +252,7 @@ export default function Contact() {
                       />
                     </div>
 
-                    {error && (
-                      <p className="text-sm text-rose-400">{error}</p>
-                    )}
+                    {error && <p className="text-sm text-rose-400">{error}</p>}
 
                     <button
                       type="submit"
@@ -235,7 +263,7 @@ export default function Contact() {
                         <Loader2 className="w-4 h-4 animate-spin" />
                       ) : (
                         <>
-                          {t('contact.submit')}
+                          {t("contact.submit")}
                           <Send className="w-4 h-4" />
                         </>
                       )}
