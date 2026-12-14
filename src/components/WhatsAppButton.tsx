@@ -6,9 +6,9 @@ export default function WhatsAppButton() {
   const lang = i18n.language?.slice(0, 2) || 'en';
 
   const messages: Record<string, string> = {
-    en: 'Hello Next Layer! I would like to discuss a website or digital system for my business.',
-    lv: 'Sveiki, Next Layer! Vēlos apspriest mājaslapas vai digitālās sistēmas izstrādi manam uzņēmumam.',
-    ru: 'Здравствуйте, Next Layer! Хочу обсудить разработку сайта или системы для моего бизнеса.',
+    en: 'Hello VLADA! I would like to discuss a website or digital system for my business.',
+    lv: 'Sveiki, VLADA! Vēlos apspriest mājaslapas vai digitālās sistēmas izstrādi manam uzņēmumam.',
+    ru: 'Здравствуйте, VLADA! Хочу обсудить разработку сайта или системы для моего бизнеса.',
   };
 
   const phoneNumber = '37125442055';
@@ -21,9 +21,9 @@ export default function WhatsAppButton() {
       target="_blank"
       rel="noreferrer"
       aria-label="Chat on WhatsApp"
-      className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20bd5a] text-white font-semibold text-sm px-4 py-3 rounded-full shadow-lg hover:shadow-xl transition-all hover:scale-105"
+      className="fixed bottom-6 right-6 z-40 inline-flex items-center gap-2.5 bg-[#121216] hover:bg-[#18181D] text-[#E2B86B] border border-[#E2B86B]/40 hover:border-[#E2B86B] font-semibold text-sm px-4 py-3 rounded-full shadow-lg shadow-black/50 transition-all hover:scale-105"
     >
-      <MessageCircle className="w-5 h-5 fill-white" />
+      <MessageCircle className="w-5 h-5" />
       <span className="hidden sm:inline">WhatsApp</span>
     </a>
   );

@@ -81,16 +81,16 @@ export default function Portfolio() {
       : projects.filter((p) => p.category_key === activeCategory);
 
   return (
-    <div className="bg-linear-to-b from-[#F4F7FC] via-white to-white py-16 lg:py-24">
+    <div className="bg-[#09090B] text-white py-16 lg:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mb-10">
-          <span className="text-sm font-semibold text-[#1D56C9]">
+          <span className="text-xs font-bold uppercase tracking-widest text-[#E2B86B]">
             {t('portfolio.tag')}
           </span>
-          <h1 className="mt-2 text-4xl font-extrabold text-[#0B2545] tracking-tight">
+          <h1 className="mt-2 text-4xl font-extrabold text-white tracking-tight">
             {t('portfolio.title')}
           </h1>
-          <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+          <p className="mt-4 text-base sm:text-lg text-zinc-400 leading-relaxed">
             {t('portfolio.subtitle')}
           </p>
         </div>
@@ -102,10 +102,10 @@ export default function Portfolio() {
               key={key}
               type="button"
               onClick={() => setActiveCategory(key)}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
+              className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors cursor-pointer ${
                 activeCategory === key
-                  ? 'bg-[#0B2545] text-white'
-                  : 'bg-white text-slate-600 border border-slate-200 hover:border-slate-300 hover:text-[#0B2545]'
+                  ? 'bg-[#E2B86B] text-[#09090B]'
+                  : 'bg-[#121216] text-zinc-400 border border-zinc-800 hover:border-[#E2B86B]/40 hover:text-white'
               }`}
             >
               {t(`portfolio.cats.${key}`)}
@@ -116,7 +116,7 @@ export default function Portfolio() {
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             {[1, 2].map((n) => (
-              <div key={n} className="h-96 rounded-2xl bg-slate-100 animate-pulse" />
+              <div key={n} className="h-96 rounded-2xl bg-zinc-900 animate-pulse" />
             ))}
           </div>
         ) : (
@@ -131,35 +131,35 @@ export default function Portfolio() {
                 <div
                   key={project.id}
                   onClick={() => openModal(project)}
-                  className="group bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl hover:border-[#1D56C9]/30 transition-all flex flex-col cursor-pointer"
+                  className="group bg-[#121216] rounded-2xl border border-zinc-800 overflow-hidden hover:border-[#E2B86B]/45 transition-all flex flex-col cursor-pointer"
                 >
                   {imgs.length > 0 ? (
-                    <div className="relative h-60 overflow-hidden bg-slate-900">
+                    <div className="relative h-60 overflow-hidden bg-black">
                       <img
                         src={imgs[0]}
                         alt={title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <span className="absolute top-4 left-4 text-xs font-medium bg-[#0B2545]/90 backdrop-blur-xs text-white px-3 py-1 rounded-full">
+                      <span className="absolute top-4 left-4 text-xs font-semibold bg-[#09090B]/90 border border-[#E2B86B]/30 text-[#E2B86B] px-3 py-1 rounded-full">
                         {badge}
                       </span>
                       {imgs.length > 1 && (
-                        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 text-xs font-medium bg-slate-900/80 backdrop-blur-xs text-white px-2.5 py-1 rounded-md">
-                          <Images className="w-3.5 h-3.5" />
+                        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 text-xs font-medium bg-black/80 text-white px-2.5 py-1 rounded-md border border-zinc-700">
+                          <Images className="w-3.5 h-3.5 text-[#E2B86B]" />
                           {imgs.length}
                         </span>
                       )}
                     </div>
                   ) : (
-                    <div className="h-60 bg-linear-to-br from-[#0B2545] via-[#13386B] to-[#1D56C9] p-6 flex flex-col justify-between text-white">
+                    <div className="h-60 bg-linear-to-br from-[#18181D] via-[#121216] to-black p-6 flex flex-col justify-between text-white border-b border-zinc-800">
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-medium bg-white/15 backdrop-blur-xs px-3 py-1 rounded-full">
+                        <span className="text-xs font-semibold bg-[#E2B86B]/15 text-[#E2B86B] border border-[#E2B86B]/30 px-3 py-1 rounded-full">
                           {badge}
                         </span>
-                        <Layers className="w-5 h-5 text-blue-200" />
+                        <Layers className="w-5 h-5 text-[#E2B86B]" />
                       </div>
                       <div>
-                        <p className="text-xs uppercase tracking-wider text-blue-200 mb-1">
+                        <p className="text-xs uppercase tracking-wider text-[#E2B86B] mb-1">
                           {t(`portfolio.cats.${project.category_key}`)}
                         </p>
                         <h3 className="text-xl font-bold">{title}</h3>
@@ -170,7 +170,7 @@ export default function Portfolio() {
                   <div className="p-6 sm:p-8 grow flex flex-col justify-between">
                     <div>
                       <div className="flex items-start justify-between gap-4 mb-3">
-                        <h2 className="text-xl font-bold text-[#0B2545] group-hover:text-[#1D56C9] transition-colors">
+                        <h2 className="text-xl font-bold text-white group-hover:text-[#E2B86B] transition-colors">
                           {title}
                         </h2>
                         {project.live_url && (
@@ -179,30 +179,30 @@ export default function Portfolio() {
                             target="_blank"
                             rel="noreferrer"
                             onClick={(e) => e.stopPropagation()}
-                            className="text-slate-400 hover:text-[#1D56C9] transition-colors shrink-0"
+                            className="text-zinc-400 hover:text-[#E2B86B] transition-colors shrink-0"
                             aria-label={`Open ${title}`}
                           >
                             <ExternalLink className="w-5 h-5" />
                           </a>
                         )}
                       </div>
-                      <p className="text-sm text-slate-600 leading-relaxed mb-6 line-clamp-3">
+                      <p className="text-sm text-zinc-400 leading-relaxed mb-6 line-clamp-3">
                         {desc}
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-slate-100">
+                    <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-zinc-800/80">
                       <div className="flex flex-wrap gap-2">
                         {project.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="text-xs font-medium bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md"
+                            className="text-xs font-medium bg-zinc-900 border border-zinc-800 text-zinc-300 px-2.5 py-1 rounded-md"
                           >
                             {tag}
                           </span>
                         ))}
                       </div>
-                      <span className="text-xs font-semibold text-[#1D56C9]">
+                      <span className="text-xs font-semibold text-[#E2B86B]">
                         {t('portfolio.buildSimilar')}
                       </span>
                     </div>
@@ -229,15 +229,14 @@ export default function Portfolio() {
         return (
           <div
             onClick={() => setSelectedProject(null)}
-            className="fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 my-8"
+              className="bg-[#121216] rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border border-[#E2B86B]/30 my-8 text-white"
             >
-              {/* Modal Top Image Gallery */}
               {modalImgs.length > 0 ? (
-                <div className="relative bg-slate-950">
+                <div className="relative bg-black">
                   <div className="aspect-video w-full overflow-hidden flex items-center justify-center">
                     <img
                       src={modalImgs[activeImageIdx]}
@@ -246,38 +245,35 @@ export default function Portfolio() {
                     />
                   </div>
 
-                  {/* Close Button */}
                   <button
                     type="button"
                     onClick={() => setSelectedProject(null)}
-                    className="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-900/80 text-white hover:bg-slate-800 flex items-center justify-center cursor-pointer"
+                    className="absolute top-4 right-4 w-9 h-9 rounded-full bg-zinc-900/90 text-white hover:text-[#E2B86B] border border-zinc-700 flex items-center justify-center cursor-pointer"
                   >
                     <X className="w-5 h-5" />
                   </button>
 
-                  {/* Prev / Next Arrows */}
                   {modalImgs.length > 1 && (
                     <>
                       <button
                         type="button"
                         onClick={prevImg}
-                        className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#0B2545] shadow-md flex items-center justify-center cursor-pointer"
+                        className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-zinc-900/90 hover:bg-[#E2B86B] text-white hover:text-[#09090B] border border-zinc-700 flex items-center justify-center cursor-pointer"
                       >
                         <ChevronLeft className="w-5 h-5" />
                       </button>
                       <button
                         type="button"
                         onClick={nextImg}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-[#0B2545] shadow-md flex items-center justify-center cursor-pointer"
+                        className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-zinc-900/90 hover:bg-[#E2B86B] text-white hover:text-[#09090B] border border-zinc-700 flex items-center justify-center cursor-pointer"
                       >
                         <ChevronRight className="w-5 h-5" />
                       </button>
                     </>
                   )}
 
-                  {/* Thumbnails Strip */}
                   {modalImgs.length > 1 && (
-                    <div className="flex items-center justify-center gap-2 p-3 bg-slate-900">
+                    <div className="flex items-center justify-center gap-2 p-3 bg-zinc-950">
                       {modalImgs.map((imgUrl, idx) => (
                         <button
                           key={imgUrl + idx}
@@ -285,7 +281,7 @@ export default function Portfolio() {
                           onClick={() => setActiveImageIdx(idx)}
                           className={`h-12 w-20 rounded-md overflow-hidden border-2 transition-all cursor-pointer ${
                             activeImageIdx === idx
-                              ? 'border-[#1D56C9] opacity-100 scale-105'
+                              ? 'border-[#E2B86B] opacity-100 scale-105'
                               : 'border-transparent opacity-50 hover:opacity-80'
                           }`}
                         >
@@ -296,31 +292,30 @@ export default function Portfolio() {
                   )}
                 </div>
               ) : (
-                <div className="relative bg-linear-to-r from-[#0B2545] to-[#1D56C9] p-8 text-white">
+                <div className="relative bg-zinc-900 p-8 text-white border-b border-zinc-800">
                   <button
                     type="button"
                     onClick={() => setSelectedProject(null)}
-                    className="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer"
+                    className="absolute top-4 right-4 w-9 h-9 rounded-full bg-zinc-800 hover:text-[#E2B86B] flex items-center justify-center cursor-pointer"
                   >
                     <X className="w-5 h-5" />
                   </button>
-                  <span className="text-xs font-medium bg-white/15 px-3 py-1 rounded-full">
+                  <span className="text-xs font-semibold bg-[#E2B86B]/15 text-[#E2B86B] px-3 py-1 rounded-full">
                     {modalBadge}
                   </span>
                   <h2 className="text-2xl font-bold mt-3">{modalTitle}</h2>
                 </div>
               )}
 
-              {/* Modal Content */}
               <div className="p-6 sm:p-8 space-y-6">
                 <div>
                   {modalImgs.length > 0 && (
-                    <span className="inline-block text-xs font-semibold text-[#1D56C9] bg-blue-50 px-3 py-1 rounded-full mb-2">
+                    <span className="inline-block text-xs font-semibold text-[#E2B86B] bg-[#E2B86B]/10 border border-[#E2B86B]/25 px-3 py-1 rounded-full mb-2">
                       {modalBadge}
                     </span>
                   )}
-                  <h2 className="text-2xl font-bold text-[#0B2545]">{modalTitle}</h2>
-                  <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  <h2 className="text-2xl font-bold text-white">{modalTitle}</h2>
+                  <p className="mt-3 text-sm sm:text-base text-zinc-400 leading-relaxed">
                     {modalDesc}
                   </p>
                 </div>
@@ -329,20 +324,20 @@ export default function Portfolio() {
                   {selectedProject.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="text-xs font-medium bg-slate-100 text-slate-700 px-3 py-1.5 rounded-md"
+                      className="text-xs font-medium bg-zinc-900 border border-zinc-800 text-zinc-300 px-3 py-1.5 rounded-md"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
+                <div className="pt-4 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-4">
                   {selectedProject.live_url ? (
                     <a
                       href={selectedProject.live_url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 hover:text-[#1D56C9]"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-300 hover:text-[#E2B86B]"
                     >
                       <ExternalLink className="w-4 h-4" />
                       Open Live Preview
@@ -354,7 +349,7 @@ export default function Portfolio() {
                   <Link
                     to="/contact"
                     onClick={() => setSelectedProject(null)}
-                    className="inline-flex items-center gap-2 bg-[#0B2545] hover:bg-[#163863] text-white text-sm font-medium px-6 py-3 rounded-lg transition-colors"
+                    className="inline-flex items-center gap-2 bg-[#E2B86B] hover:bg-[#d4a654] text-[#09090B] text-sm font-bold px-6 py-3 rounded-xl transition-colors"
                   >
                     {t('nav.quote')}
                     <ArrowRight className="w-4 h-4" />

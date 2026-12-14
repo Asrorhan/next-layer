@@ -27,16 +27,21 @@ export default function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-xs border-b border-slate-100">
+    <header className="sticky top-0 z-50 bg-[#09090B]/90 backdrop-blur-md border-b border-[#E2B86B]/15">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-[#1D56C9] flex items-center justify-center text-white font-bold text-lg tracking-tighter">
-            N
+        <Link to="/" className="flex items-center gap-3 group">
+          <div className="w-9 h-9 rounded-xl bg-linear-to-br from-[#E2B86B] to-[#B8893D] flex items-center justify-center text-[#09090B] font-black text-lg tracking-tighter shadow-md shadow-[#E2B86B]/20">
+            V
           </div>
-          <span className="text-xl font-bold text-[#0B2545] tracking-tight">
-            Next Layer
-          </span>
+          <div className="flex flex-col">
+            <span className="text-xl font-extrabold text-white tracking-wider leading-none">
+              VLADA
+            </span>
+            <span className="text-[10px] uppercase tracking-[0.2em] text-[#E2B86B] mt-0.5">
+              Digital Studio
+            </span>
+          </div>
         </Link>
 
         {/* Desktop Navigation */}
@@ -48,8 +53,8 @@ export default function Navbar() {
               className={({ isActive }) =>
                 `text-sm font-medium transition-colors ${
                   isActive
-                    ? 'text-[#1D56C9] font-semibold'
-                    : 'text-slate-600 hover:text-[#0B2545]'
+                    ? 'text-[#E2B86B] font-semibold'
+                    : 'text-zinc-400 hover:text-white'
                 }`
               }
             >
@@ -60,7 +65,7 @@ export default function Navbar() {
 
         {/* Desktop Language Switcher + CTA */}
         <div className="hidden md:flex items-center gap-4">
-          <div className="flex items-center bg-slate-100 rounded-lg p-1 text-xs font-semibold">
+          <div className="flex items-center bg-zinc-900 border border-zinc-800 rounded-lg p-1 text-xs font-semibold">
             {languages.map((lang) => (
               <button
                 key={lang.code}
@@ -68,8 +73,8 @@ export default function Navbar() {
                 onClick={() => changeLanguage(lang.code)}
                 className={`px-2 py-1 rounded-md transition-colors cursor-pointer ${
                   i18n.language === lang.code
-                    ? 'bg-white text-[#0B2545] shadow-2xs'
-                    : 'text-slate-500 hover:text-[#0B2545]'
+                    ? 'bg-[#E2B86B] text-[#09090B]'
+                    : 'text-zinc-400 hover:text-white'
                 }`}
               >
                 {lang.label}
@@ -79,7 +84,7 @@ export default function Navbar() {
 
           <Link
             to="/contact"
-            className="bg-[#0B2545] hover:bg-[#163863] text-white px-5 py-2.5 rounded-lg text-sm font-medium transition-colors"
+            className="bg-[#E2B86B] hover:bg-[#d4a654] text-[#09090B] px-5 py-2.5 rounded-lg text-sm font-bold transition-colors shadow-sm"
           >
             {t('nav.quote')}
           </Link>
@@ -89,7 +94,7 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className="md:hidden p-2 text-slate-600 hover:text-[#0B2545]"
+          className="md:hidden p-2 text-zinc-300 hover:text-[#E2B86B]"
           aria-label="Toggle menu"
         >
           {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -98,7 +103,7 @@ export default function Navbar() {
 
       {/* Mobile Navigation */}
       {isOpen && (
-        <div className="md:hidden bg-white border-b border-slate-100 px-4 pt-2 pb-6 space-y-3">
+        <div className="md:hidden bg-[#0E0E11] border-b border-[#E2B86B]/15 px-4 pt-2 pb-6 space-y-3">
           {navLinks.map((link) => (
             <NavLink
               key={link.path}
@@ -106,7 +111,7 @@ export default function Navbar() {
               onClick={() => setIsOpen(false)}
               className={({ isActive }) =>
                 `block py-2 text-base font-medium ${
-                  isActive ? 'text-[#1D56C9] font-semibold' : 'text-slate-600'
+                  isActive ? 'text-[#E2B86B] font-semibold' : 'text-zinc-300'
                 }`
               }
             >
@@ -123,8 +128,8 @@ export default function Navbar() {
                 onClick={() => changeLanguage(lang.code)}
                 className={`px-3 py-1.5 rounded-md text-xs font-semibold border ${
                   i18n.language === lang.code
-                    ? 'bg-[#0B2545] text-white border-[#0B2545]'
-                    : 'bg-slate-50 text-slate-600 border-slate-200'
+                    ? 'bg-[#E2B86B] text-[#09090B] border-[#E2B86B]'
+                    : 'bg-zinc-900 text-zinc-400 border-zinc-800'
                 }`}
               >
                 {lang.label}
@@ -135,7 +140,7 @@ export default function Navbar() {
           <Link
             to="/contact"
             onClick={() => setIsOpen(false)}
-            className="block w-full text-center bg-[#0B2545] text-white py-2.5 rounded-lg text-sm font-medium mt-4"
+            className="block w-full text-center bg-[#E2B86B] text-[#09090B] py-2.5 rounded-lg text-sm font-bold mt-4"
           >
             {t('nav.quote')}
           </Link>

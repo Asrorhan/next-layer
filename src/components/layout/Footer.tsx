@@ -6,47 +6,47 @@ export default function Footer() {
   const { t } = useTranslation();
 
   return (
-    <footer className="bg-slate-50 border-t border-slate-200/80 pt-12 pb-8">
+    <footer className="bg-[#070709] border-t border-[#E2B86B]/15 pt-12 pb-8 text-zinc-400">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8">
           {/* Brand */}
           <div className="space-y-4">
-            <Link to="/" className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-[#1D56C9] flex items-center justify-center text-white font-bold text-lg tracking-tighter">
-                N
+            <Link to="/" className="flex items-center gap-3">
+              <div className="w-9 h-9 rounded-xl bg-linear-to-br from-[#E2B86B] to-[#B8893D] flex items-center justify-center text-[#09090B] font-black text-lg">
+                V
               </div>
-              <span className="text-xl font-bold text-[#0B2545] tracking-tight">
-                Next Layer
+              <span className="text-xl font-extrabold text-white tracking-wider">
+                VLADA
               </span>
             </Link>
-            <p className="text-sm text-slate-600 max-w-xs leading-relaxed">
+            <p className="text-sm text-zinc-400 max-w-xs leading-relaxed">
               {t('footer.tagline')}
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-sm font-semibold text-[#0B2545] uppercase tracking-wider mb-4">
+            <h3 className="text-sm font-semibold text-[#E2B86B] uppercase tracking-wider mb-4">
               {t('footer.company')}
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <Link to="/services" className="text-slate-600 hover:text-[#1D56C9] transition-colors">
+                <Link to="/services" className="hover:text-[#E2B86B] transition-colors">
                   {t('nav.services')}
                 </Link>
               </li>
               <li>
-                <Link to="/portfolio" className="text-slate-600 hover:text-[#1D56C9] transition-colors">
+                <Link to="/portfolio" className="hover:text-[#E2B86B] transition-colors">
                   {t('nav.portfolio')}
                 </Link>
               </li>
               <li>
-                <Link to="/about" className="text-slate-600 hover:text-[#1D56C9] transition-colors">
+                <Link to="/about" className="hover:text-[#E2B86B] transition-colors">
                   {t('nav.about')}
                 </Link>
               </li>
               <li>
-                <Link to="/contact" className="text-slate-600 hover:text-[#1D56C9] transition-colors">
+                <Link to="/contact" className="hover:text-[#E2B86B] transition-colors">
                   {t('nav.contact')}
                 </Link>
               </li>
@@ -55,26 +55,26 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h3 className="text-sm font-semibold text-[#0B2545] uppercase tracking-wider mb-4">
+            <h3 className="text-sm font-semibold text-[#E2B86B] uppercase tracking-wider mb-4">
               {t('footer.touch')}
             </h3>
-            <ul className="space-y-3 text-sm text-slate-600">
+            <ul className="space-y-3 text-sm">
               <li className="flex items-center gap-2.5">
-                <Mail className="w-4 h-4 text-[#1D56C9]" />
-                <a href="mailto:hello@nextlayer.dev" className="hover:text-[#1D56C9] transition-colors">
-                  hello@nextlayer.dev
+                <Mail className="w-4 h-4 text-[#E2B86B]" />
+                <a href="mailto:hello@vlada.lv" className="hover:text-[#E2B86B] transition-colors">
+                  hello@vlada.lv
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <MapPin className="w-4 h-4 text-[#1D56C9]" />
+                <MapPin className="w-4 h-4 text-[#E2B86B]" />
                 <span>Riga, Latvia</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="border-t border-slate-200 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <p>© {new Date().getFullYear()} Next Layer. {t('footer.rights')}</p>
+        <div className="border-t border-zinc-800/80 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+          <p>© {new Date().getFullYear()} VLADA. {t('footer.rights')}</p>
           <p>{t('footer.studio')}</p>
         </div>
       </div>
